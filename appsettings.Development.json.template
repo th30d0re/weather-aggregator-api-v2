@@ -1,0 +1,30 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "WeatherProviders": {
+    "OpenWeatherMap": {
+      "ApiKey": "your_openweathermap_api_key_here",
+      "BaseUrl": "https://api.openweathermap.org/data/2.5"
+    },
+    "WeatherAPI": {
+      "ApiKey": "your_weatherapi_key_here",
+      "BaseUrl": "http://api.weatherapi.com/v1"
+    },
+    "AccuWeather": {
+      "ApiKey": "your_accuweather_api_key_here",
+      "BaseUrl": "http://dataservice.accuweather.com"
+    }
+  },
+  "Caching": {
+    "DefaultExpirationMinutes": 5,
+    "RedisConnectionString": "localhost:6379"
+  },
+  "ApiKey": "your_secure_api_key_here",
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=weather_aggregator.db"
+  }
+} 

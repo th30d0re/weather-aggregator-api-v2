@@ -1,0 +1,81 @@
+### Weather Aggregator API Test Requests
+
+# Health Check (no authentication required)
+GET https://localhost:7001/health
+Content-Type: application/json
+
+###
+
+# Get available providers
+GET https://localhost:7001/api/weather/providers
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Get aggregated weather for London
+GET https://localhost:7001/api/weather/London
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Get aggregated weather for New York
+GET https://localhost:7001/api/weather/New%20York
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Get weather from specific provider (OpenWeatherMap)
+GET https://localhost:7001/api/weather/London/provider/OpenWeatherMap
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Get weather from specific provider (WeatherAPI)
+GET https://localhost:7001/api/weather/London/provider/WeatherAPI
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Get weather from specific provider (AccuWeather)
+GET https://localhost:7001/api/weather/London/provider/AccuWeather
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Clear cache for specific location
+DELETE https://localhost:7001/api/weather/cache?location=London
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Clear all cache
+DELETE https://localhost:7001/api/weather/cache
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json
+
+###
+
+# Test with invalid API key (should return 401)
+GET https://localhost:7001/api/weather/London
+X-Api-Key: invalid_key
+Content-Type: application/json
+
+###
+
+# Test without API key (should return 401)
+GET https://localhost:7001/api/weather/London
+Content-Type: application/json
+
+###
+
+# Test with invalid location (should return 404)
+GET https://localhost:7001/api/weather/InvalidLocation12345
+X-Api-Key: dev_api_key_12345
+Content-Type: application/json 
